@@ -163,8 +163,9 @@ kept in a side file. A compile fail also shows the renderer's message and the li
 compiled low-structural case also shows the structural difference as the scorer keys it:
 matched, missed and spurious elements and relations. These are extracted again for the sampled
 cases, and the build stops if they do not reproduce the stored per-diagram counts. The case
-carries a blind identifier in a shuffled order. The coder is not told which model produced the
-answer. The key that links identifiers to models is written before any case is coded.
+carries a blind identifier. The key that links identifiers to models is written before any case
+is coded. The coder works on an offline coding page that shows the cases in a shuffled order,
+with the codebook beside them. The page does not show which model produced an answer.
 
 **Coding.** The codes and their rules are fixed in a codebook before the first case is coded,
 and the key records the codebook's hash. Every case gets one primary code, the defect that
@@ -173,19 +174,18 @@ codes are a syntax error, an answer that never ends, and the wrong diagram famil
 structural codes are a wrong relation type, missed relations, invented elements, a misread
 name, a wrong element kind, lost control flow, and missed elements. One more code marks a
 measurement artifact.
-The measurement artifact is limited to two stated causes, and any other candidate goes to the
-author. The coder is an AI model, run as separate instances that cannot see each other's codes.
-Each case is coded twice, independently. A case goes to review when the two codings differ on
-the primary code or a coder flags it (`ask_author`, or `M?` as the primary code). Each review
-case is coded five more times, so it has seven codings, and the primary code with the most votes
-is taken. The author decides a review case whose vote ends on `M?`.
+The measurement artifact is limited to two stated causes. One coder, the first author, codes
+every case by hand and gives each case one sentence of evidence. A case the coder is unsure of
+can be flagged, and the coder settles every flagged case before the codes are reported, so each
+primary code in the report is final.
 
-**Reported.** The report gives the agreement of the two codings on the primary code, the review
-cases with their votes, the cases the author decided, and the primary codes per model. The votes
-are in `analysis/out_paper/error_sample/votes/`.
+**Reported.** The report gives the primary codes per model and per failure class, diagram type
+and tier, and the number of cases with each secondary code. With one coder there is no agreement
+between coders to report. The coder's file is `analysis/out_paper/error_sample/human/H1.json`.
 
-The sample is drawn by `analysis/build_error_sample.py draw` and reported by its `report`
-command. The codebook is `analysis/error_codebook.md`.
+The sample is drawn by `analysis/build_error_sample.py draw`, the coding page is built by
+`analysis/error_coding.py sheet`, and the codes are reported by `build_error_sample.py report`.
+The codebook is `analysis/error_codebook.md`.
 
 ## 8. Run-level accounting
 

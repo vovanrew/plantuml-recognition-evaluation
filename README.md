@@ -139,7 +139,7 @@ evaluation/        Inference runner and the four metric scorers.
 util/              Test-set construction, image standardization, archive packing.
 methodology/       The methodological record. The source of truth for every design decision.
 prompts/           The frozen zero-shot prompt.
-tests/             427 test functions across 29 modules.
+tests/             442 test functions across 30 modules.
 data.zip           Test set, ground truth and the hosted runs. Unzip at the repository root.
 data_v2.zip        Structural result files of the hosted runs. Unzip at the repository root.
 data_selfserved.zip
@@ -453,11 +453,11 @@ They help with inspection, and re-running the scorers writes them again.
 python3 -m pytest tests/
 ```
 
-427 test functions across 29 modules. They cover the scoring logic, the
+442 test functions across 30 modules. They cover the scoring logic, the
 aggregation math, the bootstrap, the registry and loader, the plot builders, the
-human-rater check and the frozen prompt. A test skips, and does not fail, when
-what it needs is absent: benchmark data that is not unpacked, the standardized
-images, or the extractor JAR.
+human-rater check, the error-coding page and the frozen prompt. A test skips,
+and does not fail, when what it needs is absent: benchmark data that is not
+unpacked, the standardized images, or the extractor JAR.
 
 The extractor tests run only when `PLANTUML_EXTRACTOR_JAR` points at
 `plantuml-stats-extractor-v2.jar`.

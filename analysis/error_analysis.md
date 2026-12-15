@@ -3,9 +3,9 @@
 This file reports what kinds of failure the seven models make. The method is in
 `methodology/analysis-protocol.md` §7. The numbers come from
 `analysis/out_paper/failure_index.md` (outcome counts) and from the coded sample in
-`analysis/out_paper/error_sample/` (`keys.json`, `cases/`, `codes_a/`, `codes_b/`, `votes/`,
-`codes_final.json`, `report.md`, `final_table.json`). Every case below is cited by its blind
-identifier and the first eight characters of its diagram key.
+`analysis/out_paper/error_sample/` (`keys.json`, `cases/`, and in `human/` the coder's file
+`H1.json`, `report.md` and `final_table.json`). Every case below is cited by its blind identifier
+and the first eight characters of its diagram key.
 
 ## 1. Method
 
@@ -41,22 +41,12 @@ count in this file is a count of sampled cases, never a rate.
 
 ### 1.3 Coding
 
-Each case was coded from its ground truth, its answer and the image the model was shown. The
-coder did not know which model wrote the answer. The codebook (`analysis/error_codebook.md`) was
-fixed before the first case was coded. Every case has one primary code and any secondary codes.
-
-- Each case was coded twice, independently. The two codings give the same primary code in 105
-  of the 108 cases.
-- 21 cases went to review: the three disagreements and 18 cases that a coder flagged.
-- Each review case was coded five more times, so it has seven codings. The primary code with
-  the most votes was taken. Fifteen of the 21 cases are unanimous, and none is tied.
-- Two review cases (E025, E038) ended on the codebook's placeholder for a possible measurement
-  artifact. The author set both to a misread name.
-
-The coder is an AI model (Claude Fable 5.2, Anthropic), run as separate instances that could not
-see each other's codes. All codings therefore come from one model with one codebook. The
-agreement shows that the codes are stable under the codebook. It is not the agreement of
-independent human raters.
+The first author coded all 108 cases by hand, on an offline coding page. The page shows each
+case's ground truth, its answer and the image the model was shown, but not the model that wrote
+the answer. The cases come in a shuffled order. The codebook (`analysis/error_codebook.md`) was
+fixed before the first case was coded, and the page shows it beside the cases. Every case has one
+primary code, any secondary codes and one sentence of evidence. Every primary code is final: no
+case is left open or flagged.
 
 ## 2. Codes
 
@@ -78,37 +68,36 @@ independent human raters.
 
 ### 3.1 Primary codes per model
 
-| Model | C1 | C2 | C3 | S1 | S2 | S3 | S4 | M | Cases |
-|---|---|---|---|---|---|---|---|---|---|
-| GPT-5.2 | 8 | 0 | 0 | 1 | 0 | 4 | 3 | 0 | 16 |
-| Claude Opus 4.6 | 7 | 0 | 0 | 1 | 5 | 2 | 0 | 0 | 15 |
-| Gemini 3.1 Pro | 5 | 2 | 0 | 2 | 1 | 0 | 3 | 0 | 13 |
-| Qwen3.5-2B | 3 | 4 | 2 | 4 | 2 | 1 | 0 | 0 | 16 |
-| Qwen3.5-9B | 5 | 3 | 4 | 2 | 0 | 2 | 0 | 0 | 16 |
-| Qwen3.5-27B | 3 | 3 | 4 | 4 | 0 | 0 | 2 | 0 | 16 |
-| Qwen3.5-397B-A17B | 5 | 3 | 0 | 2 | 0 | 2 | 3 | 1 | 16 |
-| All | 36 | 15 | 10 | 16 | 8 | 11 | 11 | 1 | 108 |
+| Model | C1 | C2 | C3 | S1 | S2 | S3 | S4 | S5 | M | Cases |
+|---|---|---|---|---|---|---|---|---|---|---|
+| GPT-5.2 | 8 | 0 | 0 | 1 | 0 | 3 | 3 | 1 | 0 | 16 |
+| Claude Opus 4.6 | 7 | 0 | 0 | 1 | 5 | 2 | 0 | 0 | 0 | 15 |
+| Gemini 3.1 Pro | 5 | 2 | 0 | 2 | 1 | 0 | 3 | 0 | 0 | 13 |
+| Qwen3.5-2B | 3 | 4 | 2 | 5 | 1 | 1 | 0 | 0 | 0 | 16 |
+| Qwen3.5-9B | 5 | 3 | 4 | 2 | 0 | 2 | 0 | 0 | 0 | 16 |
+| Qwen3.5-27B | 3 | 3 | 4 | 4 | 0 | 0 | 2 | 0 | 0 | 16 |
+| Qwen3.5-397B-A17B | 5 | 3 | 0 | 2 | 0 | 2 | 3 | 0 | 1 | 16 |
+| All | 36 | 15 | 10 | 17 | 7 | 10 | 11 | 1 | 1 | 108 |
 
-S5, S6 and S7 are the primary code of no case.
+S6 and S7 are the primary code of no case.
 
 ### 3.2 Primary codes by failure class, diagram type and tier
 
-| Stratum | C1 | C2 | C3 | S1 | S2 | S3 | S4 | M |
-|---|---|---|---|---|---|---|---|---|
-| Compile fail | 36 | 15 | 3 | 0 | 0 | 0 | 0 | 0 |
-| Compiled low-structural | 0 | 0 | 7 | 16 | 8 | 11 | 11 | 1 |
-| Class diagrams | 15 | 11 | 0 | 16 | 1 | 8 | 3 | 0 |
-| Sequence diagrams | 21 | 4 | 10 | 0 | 7 | 3 | 8 | 1 |
-| Tier 1 | 9 | 4 | 2 | 3 | 1 | 6 | 1 | 0 |
-| Tier 2 | 9 | 3 | 3 | 3 | 2 | 3 | 4 | 0 |
-| Tier 3 | 8 | 5 | 3 | 6 | 2 | 1 | 1 | 1 |
-| Tier 4 | 10 | 3 | 2 | 4 | 3 | 1 | 5 | 0 |
+| Stratum | C1 | C2 | C3 | S1 | S2 | S3 | S4 | S5 | M |
+|---|---|---|---|---|---|---|---|---|---|
+| Compile fail | 36 | 15 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Compiled low-structural | 0 | 0 | 7 | 17 | 7 | 10 | 11 | 1 | 1 |
+| Class diagrams | 15 | 11 | 0 | 16 | 1 | 7 | 3 | 1 | 0 |
+| Sequence diagrams | 21 | 4 | 10 | 1 | 6 | 3 | 8 | 0 | 1 |
+| Tier 1 | 9 | 4 | 2 | 3 | 1 | 5 | 1 | 1 | 0 |
+| Tier 2 | 9 | 3 | 3 | 3 | 2 | 3 | 4 | 0 | 0 |
+| Tier 3 | 8 | 5 | 3 | 7 | 1 | 1 | 1 | 0 | 1 |
+| Tier 4 | 10 | 3 | 2 | 4 | 3 | 1 | 5 | 0 | 0 |
 
 ### 3.3 Secondary codes
 
-A case can carry several secondary codes. Over the 108 cases the secondary codes are: S3 in 41
-cases, S2 in 30, the `note` tag in 16, S5 in 15, S1 in 15, S6 in 12, S4 in 6, C3 in 2, S7 in 1
-and M in 1.
+A case can carry several secondary codes. Over the 108 cases the secondary codes are: S3 in 32
+cases, S2 in 18, S5 in 15, the `note` tag in 13, S1 in 10, S6 in 10, S4 in 4 and C3 in 1.
 
 ## 4. The codes in the cases
 
@@ -157,10 +146,10 @@ message is scored as an association or a dependency: E007 `21b4a540`, E017 `8bc7
 (Qwen3.5-9B). Seven of the ten answers still render, so the failure shows in Relationship F1
 and not in the compilation rate.
 
-### 4.4 Wrong relation type (S1), 16 cases
+### 4.4 Wrong relation type (S1), 17 cases
 
-All 16 cases are class diagrams, and every model has at least one. The endpoints are right, and
-the decoration or the direction is wrong.
+Every model has at least one case. The endpoints are right, and the decoration or the direction
+is wrong. Sixteen of the 17 cases are class diagrams.
 
 - **Another relation's mark.** Association is drawn as inheritance in E091 `d6312a93` and E101
   `836fc1be` (Gemini 3.1 Pro) and E033 `8acb8a80` (Qwen3.5-27B). Inheritance is drawn as
@@ -175,26 +164,28 @@ the decoration or the direction is wrong.
 - **The mark at the wrong end.** All edges are reversed in E048 `1619bfd0` (GPT-5.2) and E027
   `fff389a2` (Qwen3.5-397B-A17B). The diamonds sit at the wrong class in E032 `82fd0908`
   (Qwen3.5-9B).
+- **Reversed messages.** E016 `8ff4bbff` (Qwen3.5-2B) is the one sequence diagram. Its return
+  messages run from the caller to the callee (`JavaSyntaxLib <- LexicalAnalysisJava`), and the
+  messages in the `alt` block sit on other lifelines.
 
-### 4.5 Missed relations (S2), 8 cases
+### 4.5 Missed relations (S2), 7 cases
 
 In these cases the edge is usually not absent. It is drawn between other endpoints, most often
 a message placed on another lifeline. The true edge is then missed and an edge the image does
-not show appears, so S3 is a secondary code of all eight cases. Five of the eight cases are
+not show appears, so S3 is a secondary code of all seven cases. Five of the seven cases are
 Claude Opus 4.6: E019 `f611824f`, E042 `f3df7314`, E049 `10c4e675`, E056 `e613eefd` and E068
-`549be1e0`. The others are E075 `a3dcb61f` (Gemini 3.1 Pro), E016 `8ff4bbff` and E077
-`bc5d8adf` (Qwen3.5-2B). The codebook has no code of its own for a wrong endpoint. Seven of the
-eight cases were reviewed for that reason, and in each of them all seven codings give S2.
+`549be1e0`. The others are E075 `a3dcb61f` (Gemini 3.1 Pro) and E077 `bc5d8adf` (Qwen3.5-2B).
+The codebook has no code of its own for a wrong endpoint, so these cases are coded as missed
+relations.
 
-### 4.6 Invented elements (S3), 11 cases
+### 4.6 Invented elements (S3), 10 cases
 
 - **Notes.** The answer attaches a note to a class, or moves text into a note, and the note
   becomes a node with an edge: E010 `d3736e83` and E107 `f4b04251` (Claude Opus 4.6), E099
   `42fc85c2` (GPT-5.2), E108 `42fc85c2` (Qwen3.5-397B-A17B), E089 `a5898ca0` (Qwen3.5-9B).
 - **Parts of an element read as elements.** Enum members become nodes in E092 `0806d963`
-  (Qwen3.5-9B). A package frame becomes a class in E062 `7cbb0b64` (GPT-5.2). The head and foot
-  boxes of one lifeline become two elements in E069 `c22af72a` (GPT-5.2) and E065 `c22af72a`
-  (Qwen3.5-2B).
+  (Qwen3.5-9B). The head and foot boxes of one lifeline become two elements in E069 `c22af72a`
+  (GPT-5.2) and E065 `c22af72a` (Qwen3.5-2B).
 - **Edges the image does not draw.** Ten dependencies in E028 `4b0486c0` (GPT-5.2) and four
   messages on a diagram without messages in E053 `13535b2c` (Qwen3.5-397B-A17B).
 
@@ -219,7 +210,13 @@ E025, E038 and E004 are close to a measurement artifact, because the model reads
 the name match fails. They are coded S4 by the codebook's rule: a name change that the image
 does not show is a misread name.
 
-### 4.8 Measurement artifact (M), 1 case
+### 4.8 Wrong element kind (S5), 1 case
+
+E062 `7cbb0b64` (GPT-5.2) is the only case with S5 as its primary code. The image shows the class
+`Builder` inside the package `NavigationCrudCommandSuite`. The answer writes the package as a
+class and links the two classes by a composition, so it adds one node and one edge.
+
+### 4.9 Measurement artifact (M), 1 case
 
 E020 `de434622` (Qwen3.5-397B-A17B) is the only case with M as its primary code. Its test image
 is rendered on a black background, so the actor's name and every arrow and label are invisible.
@@ -230,11 +227,12 @@ Two more cases have a test image with the same defect, E043 `73ece5e0` and E067 
 primary code is C1. The sample thus touches two test diagrams whose image hides content
 (`de434622`, `73ece5e0`).
 
-### 4.9 Codes that are never primary
+### 4.10 Codes that are never primary
 
-S5 (wrong element kind), S6 (lost control flow) and S7 (missed elements) are the primary code
-of no case. They occur beside another failure: S5 in 15 cases, S6 in 12 and S7 in 1. Lost
-control flow is most often a result of a wrong diagram family or of a syntax error in a group.
+S6 (lost control flow) and S7 (missed elements) are the primary code of no case. S6 occurs
+beside another failure in 10 cases. Lost control flow is most often a result of a wrong diagram
+family or of a syntax error in a group. S7 occurs in no case. S5 (wrong element kind) is a
+secondary code in 15 cases.
 
 ## 5. Observations
 
@@ -243,8 +241,9 @@ control flow is most often a result of a wrong diagram family or of a syntax err
   answers.
 - **Dense Qwen3.5 sizes: runaways and the wrong diagram family.** Ten of the 15 runaways and
   all ten family swaps are theirs. Both failures remove the whole answer, not a part of it.
-- **Diagram type decides the structural failure.** All 16 wrong relation types are class
-  diagrams. All ten family swaps and seven of the eight missed relations are sequence diagrams.
+- **Diagram type decides the structural failure.** Sixteen of the 17 wrong relation types are
+  class diagrams. All ten family swaps and six of the seven missed relations are sequence
+  diagrams.
 - **Relations fail by substitution.** In the class diagrams the edge is present with the wrong
   mark or at the wrong end. In the sequence diagrams the message is present on the wrong
   lifeline. A relation that is simply left out is rare in the sample.
@@ -257,18 +256,21 @@ control flow is most often a result of a wrong diagram family or of a syntax err
 
 - One case per cell shows kinds of failure, not their frequency. Section 1.1 gives the
   frequencies of the outcome classes, not of the codes.
-- All codings come from one AI model with one codebook (Section 1.3).
+- One coder coded all cases (Section 1.3), so the report gives no agreement between coders.
 - A primary code names the largest defect of a case. Most cases have more than one defect.
-- Two test diagrams in the sample have an image that hides content (Section 4.8). The check
+- Two test diagrams in the sample have an image that hides content (Section 4.9). The check
   that found them covers the sampled cases only.
 
 ## 7. Reproducibility
 
 ```
 python -m analysis.build_error_sample draw   --data-root data_paper --registry analysis/model_registry_paper.json --out analysis/out_paper/error_sample
+python -m analysis.error_coding sheet --coder H1
 python -m analysis.build_error_sample report --out analysis/out_paper/error_sample
 ```
 
 `draw` refuses a folder that is not empty, so the sample is drawn once. `keys.json` records the
-seed and the hashes of the codebook, the script and the extractor. `report` refuses a codebook
-that differs from the recorded one.
+seed and the hashes of the codebook, the script and the extractor. `sheet` builds the coding page
+from the case files and the codebook, and the page saves the coder's file, which goes to
+`human/H1.json`. `report` refuses a codebook that differs from the recorded one, and a coder's
+file with a missing case or a code outside the codebook.

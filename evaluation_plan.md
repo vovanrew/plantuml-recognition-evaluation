@@ -262,12 +262,13 @@ python3 analysis/build_exhibits.py --out-dir analysis/out_paper   # exhibits.*
 The section numbers in the comments are those of `methodology/analysis-protocol.md`.
 `build_exhibits.py` reads the outputs of the earlier steps, so it runs last.
 
-The error-analysis sample (§7) is drawn and then reported after two coders have
-coded it:
+The error-analysis sample (§7) is drawn, coded by hand on the coding page, and
+then reported:
 
 ```bash
 python3 -m analysis.build_error_sample draw --data-root data_paper \
   --registry analysis/model_registry_paper.json --out analysis/out_paper/error_sample
+python3 -m analysis.error_coding sheet --coder H1
 python3 -m analysis.build_error_sample report --out analysis/out_paper/error_sample
 ```
 

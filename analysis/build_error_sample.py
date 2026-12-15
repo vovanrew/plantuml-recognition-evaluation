@@ -6,8 +6,10 @@ answer with display-only lines removed, renderer message or structural diff) wit
 unblinded key goes to ``keys.json`` before any case is coded. One case per cell shows the kinds of
 failure, not how often each occurs.
 
-``report`` joins the two coders' files with the key: agreement, the cases for the author, and the
-code counts per model.
+``report`` joins the coder's file (``human/H1.json``, written by the coding page of
+``analysis/error_coding.py``) with the key: the primary codes per model, per failure class, diagram
+type and tier, the secondary codes, and the cases the coder flagged. It writes ``human/report.md``
+and ``human/final_table.json``.
 
     python -m analysis.build_error_sample draw   --data-root data_paper \
         --registry analysis/model_registry_paper.json --out analysis/out_paper/error_sample
@@ -263,11 +265,61 @@ def cmd_draw(args) -> None:
 # --------------------------------------------------------------------------- #
 # report
 # --------------------------------------------------------------------------- #
-def load_codes(path: Path) -> dict:
-    codes = {}
-    for f in sorted(path.glob("*.json")):
-        codes.update(json.loads(f.read_text(encoding="utf-8")))
-    return codes
+CODING = Path("human") / "H1.json"
+
+
+def read_final(path: Path, cases: list[dict]) -> dict:
+    """The coder's file: every case of the sample with a primary code of the codebook. ``M?`` is
+    not a final code: the coder settles it before the file is reported."""
+    coded = json.loads(path.read_text(encoding="utf-8"))
+    ids = [c["case"] for c in cases]
+    unknown = sorted(set(coded) - set(ids))
+    if unknown:
+        raise SystemExit(f"{path}: unknown cases, e.g. {unknown[:5]}")
+    missing = [cid for cid in ids if cid not in coded]
+    if missing:
+        raise SystemExit(f"{path}: {len(missing)} cases have no code, e.g. {missing[:5]}")
+    for cid in ids:
+        rec = coded[cid]
+        if rec.get("primary") not in CODES:
+            raise SystemExit(f"{path}: case {cid} has the primary code {rec.get('primary')!r}")
+        bad = [x for x in rec.get("secondary", []) if x not in CODES + ["note"]]
+        if bad:
+            raise SystemExit(f"{path}: case {cid} has the secondary codes {bad}")
+    return coded
+
+
+def strata(cases: list[dict]) -> list[tuple[str, list[dict]]]:
+    return ([("Compile fail", [c for c in cases if c["class"] == "compile_fail"]),
+             ("Compiled low-structural", [c for c in cases if c["class"] == "compiled_low_structural"])]
+            + [(f"{t.capitalize()} diagrams", [c for c in cases if c["primary_type"] == t]) for t in TYPES]
+            + [(f"Tier {t}", [c for c in cases if c["tier"] == t]) for t in TIERS])
+
+
+def report_markdown(cases: list[dict], coded: dict) -> str:
+    used = [k for k in CODES if any(coded[c["case"]]["primary"] == k for c in cases)]
+
+    def row(label, sub):
+        cnt = collections.Counter(coded[c["case"]]["primary"] for c in sub)
+        return f"| {label} | " + " | ".join(str(cnt.get(k, 0)) for k in used) + f" | {len(sub)} |"
+
+    head = " | ".join(used)
+    L = ["# Error-analysis sample: coding report", "",
+         f"{len(cases)} cases, one per model × diagram type × tier × failure class, each with one "
+         "primary code.", "",
+         "## Primary codes per model", "", f"| Model | {head} | Cases |", "|---|" + "---|" * (len(used) + 1)]
+    for mid in dict.fromkeys(c["model_id"] for c in cases):
+        L.append(row(mid, [c for c in cases if c["model_id"] == mid]))
+    L += [row("All", cases), "", "## Primary codes by failure class, diagram type and tier", "",
+          f"| Stratum | {head} | Cases |", "|---|" + "---|" * (len(used) + 1)]
+    L += [row(label, sub) for label, sub in strata(cases)]
+    sec = collections.Counter(x for c in cases for x in set(coded[c["case"]].get("secondary", [])))
+    L += ["", "## Secondary codes (cases)", "",
+          ", ".join(f"{k} {n}" for k, n in sorted(sec.items(), key=lambda kv: (-kv[1], kv[0])))
+          or "none"]
+    flagged = [c["case"] for c in cases if coded[c["case"]].get("ask_author")]
+    L += ["", "## Flagged cases", "", ", ".join(flagged) if flagged else "none"]
+    return "\n".join(L) + "\n"
 
 
 def cmd_report(args) -> None:
@@ -275,47 +327,16 @@ def cmd_report(args) -> None:
     keys = json.loads((out / "keys.json").read_text(encoding="utf-8"))
     if sha256(out / "error_codebook.md") != keys["codebook_sha256"]:
         raise SystemExit("the codebook differs from the one the sample was drawn with")
-    a, b = load_codes(out / "codes_a"), load_codes(out / "codes_b")
-    final_path = out / "codes_final.json"
-    final = json.loads(final_path.read_text(encoding="utf-8")) if final_path.exists() else {}
+    path = Path(args.coding) if args.coding else out / CODING
     cases = keys["cases"]
-    missing = [c["case"] for c in cases if c["case"] not in a or c["case"] not in b]
-    if missing:
-        raise SystemExit(f"{len(missing)} cases lack a code from one coder, e.g. {missing[:5]}")
-
-    agree = [c for c in cases if a[c["case"]]["primary"] == b[c["case"]]["primary"]]
-    review = [c for c in cases
-              if a[c["case"]]["primary"] != b[c["case"]]["primary"]
-              or a[c["case"]].get("ask_author") or b[c["case"]].get("ask_author")
-              or "?" in a[c["case"]]["primary"] + b[c["case"]]["primary"]]
-
-    L = ["# Error-analysis sample: coding report", "",
-         f"{len(cases)} cases, one per model × diagram type × tier × failure class. "
-         f"Two coders agree on the primary code in {len(agree)} of {len(cases)} cases. "
-         f"{len(review)} cases go to the author (a disagreement, an `ask_author` flag or `M?`).",
-         "", "## Cases for the author", "",
-         "| Case | Model | Type | Tier | Class | Coder A | Coder B | Final |", "|---|---|---|---|---|---|---|---|"]
-    for c in review:
-        ca, cb = a[c["case"]], b[c["case"]]
-        L.append(f"| {c['case']} | {c['model_id']} | {c['primary_type']} | {c['tier']} | "
-                 f"{c['class']} | {ca['primary']}: {ca['reason']} | {cb['primary']}: {cb['reason']} | "
-                 f"{final.get(c['case'], {}).get('primary', '')} |")
-
-    def settled(c):
-        """The author's code where given; else the agreed code of a case not sent to the author."""
-        if c["case"] in final:
-            return final[c["case"]]["primary"]
-        return a[c["case"]]["primary"] if c not in review else None
-
-    L += ["", "## Primary codes per model (settled cases)", "",
-          "| Model | " + " | ".join(CODES) + " | open |", "|---|" + "---|" * (len(CODES) + 1)]
-    for mid in dict.fromkeys(c["model_id"] for c in cases):
-        mine = [c for c in cases if c["model_id"] == mid]
-        cnt = collections.Counter(settled(c) for c in mine)
-        L.append(f"| {mid} | " + " | ".join(str(cnt.get(code, 0)) for code in CODES)
-                 + f" | {cnt.get(None, 0)} |")
-    (out / "report.md").write_text("\n".join(L) + "\n", encoding="utf-8")
-    print(out / "report.md")
+    coded = read_final(path, cases)
+    dest = path.parent
+    (dest / "report.md").write_text(report_markdown(cases, coded), encoding="utf-8")
+    table = [dict(c, primary=coded[c["case"]]["primary"], sec=coded[c["case"]].get("secondary", []),
+                  reason=coded[c["case"]].get("reason", "")) for c in cases]
+    (dest / "final_table.json").write_text(json.dumps(table, indent=1, ensure_ascii=False) + "\n",
+                                          encoding="utf-8")
+    print(dest / "report.md")
 
 
 def main() -> None:
@@ -328,6 +349,7 @@ def main() -> None:
     d.set_defaults(func=cmd_draw)
     r = sub.add_parser("report")
     r.add_argument("--out", type=Path, required=True)
+    r.add_argument("--coding", type=Path, help="the coder's file (default <out>/human/H1.json)")
     r.set_defaults(func=cmd_report)
     args = ap.parse_args()
     args.func(args)

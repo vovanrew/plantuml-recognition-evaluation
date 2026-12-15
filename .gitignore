@@ -53,3 +53,7 @@ analysis/out_paper/paper_checks.*
 # and the rating pages are copies of them for the raters.
 analysis/out_paper/rater_check/render/
 rater_sheets/
+
+# Error-analysis coding pages: copies of the case files for the coders, rebuilt by
+# `error_coding sheet`.
+error_sheets/

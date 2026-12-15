@@ -1,0 +1,928 @@
+{
+ "E001": {
+  "primary": "S1",
+  "secondary": [
+   "S5"
+  ],
+  "reason": "inheritances written as dependencies (Datasql ..> SQL)",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E002": {
+  "primary": "C1",
+  "secondary": [
+   "S6",
+   "S5"
+  ],
+  "reason": "invalid \"frame ... {\" block in sequence (line 10)",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E003": {
+  "primary": "C3",
+  "secondary": [
+   "S3",
+   "note"
+  ],
+  "reason": "sequence drawn as components in packages",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E004": {
+  "primary": "S4",
+  "secondary": [
+   "S3"
+  ],
+  "reason": "participant name typed with icon glyph (\"⇄ Representation\")",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E005": {
+  "primary": "C2",
+  "secondary": [],
+  "reason": "no @enduml",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E006": {
+  "primary": "C1",
+  "secondary": [
+   "S6",
+   "S2"
+  ],
+  "reason": "unquoted multi-word participant names (participant Embedded Browser)",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E007": {
+  "primary": "C3",
+  "secondary": [
+   "S5"
+  ],
+  "reason": "sequence drawn as components",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E008": {
+  "primary": "C1",
+  "secondary": [
+   "S5",
+   "note"
+  ],
+  "reason": "unquoted backtick name Dictionary`2",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E009": {
+  "primary": "C2",
+  "secondary": [],
+  "reason": "no @enduml",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E010": {
+  "primary": "S3",
+  "secondary": [
+   "note"
+  ],
+  "reason": "note adds spurious node and edge",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E011": {
+  "primary": "C2",
+  "secondary": [],
+  "reason": "no @enduml",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E012": {
+  "primary": "S4",
+  "secondary": [
+   "S3",
+   "S5",
+   "note"
+  ],
+  "reason": "box titles used as participant names",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E013": {
+  "primary": "C1",
+  "secondary": [
+   "note"
+  ],
+  "reason": "class arrow ..> in sequence (line 28)",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E014": {
+  "primary": "C1",
+  "secondary": [],
+  "reason": "class arrow ..> in sequence",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E015": {
+  "primary": "C1",
+  "secondary": [],
+  "reason": "participant with brace block (participant ... as SP {)",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E016": {
+  "primary": "S1",
+  "secondary": [
+   "S3"
+  ],
+  "reason": "returns reversed and on wrong lifeline",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E017": {
+  "primary": "C3",
+  "secondary": [
+   "S5"
+  ],
+  "reason": "sequence drawn as components/rectangles",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E018": {
+  "primary": "C3",
+  "secondary": [
+   "S6",
+   "S3"
+  ],
+  "reason": "sequence drawn as rectangles; groups become nodes",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E019": {
+  "primary": "S2",
+  "secondary": [
+   "S3"
+  ],
+  "reason": "messages on wrong lifelines",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E020": {
+  "primary": "M",
+  "secondary": [],
+  "reason": "black background hides actor name and arrows",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E021": {
+  "primary": "C1",
+  "secondary": [
+   "S1"
+  ],
+  "reason": "class arrow <.. in sequence (line 66)",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E022": {
+  "primary": "C1",
+  "secondary": [
+   "S5",
+   "S4"
+  ],
+  "reason": "circle letter typed as component [C]",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E023": {
+  "primary": "C1",
+  "secondary": [
+   "S5"
+  ],
+  "reason": "\"left to right direction\" invalid in sequence",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E024": {
+  "primary": "C3",
+  "secondary": [],
+  "reason": "sequence drawn as rectangles",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E025": {
+  "primary": "S4",
+  "secondary": [
+   "S3",
+   "S2"
+  ],
+  "reason": "names joined on one line (models.Game), dropping the line break",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E026": {
+  "primary": "C2",
+  "secondary": [],
+  "reason": "no @enduml",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E027": {
+  "primary": "S1",
+  "secondary": [],
+  "reason": "five inheritances reversed",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E028": {
+  "primary": "S3",
+  "secondary": [
+   "S1",
+   "note"
+  ],
+  "reason": "ten invented edges (AutoWriteController ..> NestPost)",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E029": {
+  "primary": "C1",
+  "secondary": [
+   "S2",
+   "note"
+  ],
+  "reason": "\"create OrderList\" without following message",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E030": {
+  "primary": "C2",
+  "secondary": [],
+  "reason": "no @enduml",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E031": {
+  "primary": "C3",
+  "secondary": [
+   "S6",
+   "S3",
+   "note"
+  ],
+  "reason": "sequence drawn as component diagram",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E032": {
+  "primary": "S1",
+  "secondary": [
+   "S3",
+   "S4"
+  ],
+  "reason": "diamonds on wrong ends (Bar o-- Foo)",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E033": {
+  "primary": "S1",
+  "secondary": [],
+  "reason": "associations written as inheritance (Main <|-- Month)",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E034": {
+  "primary": "C1",
+  "secondary": [
+   "S2"
+  ],
+  "reason": "escaped quotes in note string (line 106)",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E035": {
+  "primary": "C3",
+  "secondary": [
+   "S1",
+   "S6"
+  ],
+  "reason": "sequence drawn as rectangles",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E036": {
+  "primary": "S1",
+  "secondary": [],
+  "reason": "inheritances written as associations",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E037": {
+  "primary": "C1",
+  "secondary": [],
+  "reason": "unquoted Thai actor name",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E038": {
+  "primary": "S4",
+  "secondary": [],
+  "reason": "participant name typed with icon glyph (\"⇄ Representation\")",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E039": {
+  "primary": "C2",
+  "secondary": [],
+  "reason": "no @enduml",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E040": {
+  "primary": "S4",
+  "secondary": [
+   "S2"
+  ],
+  "reason": "display names written as identifiers (TD4C_Cosine)",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E041": {
+  "primary": "C1",
+  "secondary": [
+   "note",
+   "S2"
+  ],
+  "reason": "invalid note position \"top right\" (line 25)",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E042": {
+  "primary": "S2",
+  "secondary": [
+   "S3",
+   "S1"
+  ],
+  "reason": "messages routed via TicketControl",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E043": {
+  "primary": "C1",
+  "secondary": [],
+  "reason": "empty actor name (actor \"\")",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E044": {
+  "primary": "S1",
+  "secondary": [
+   "S2",
+   "S3"
+  ],
+  "reason": "aggregations written as plain associations",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E045": {
+  "primary": "C1",
+  "secondary": [
+   "S1"
+  ],
+  "reason": "bare \"Originator\" in package (line 33)",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E046": {
+  "primary": "C1",
+  "secondary": [
+   "S6"
+  ],
+  "reason": "package block in sequence (package \"Views\" {)",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E047": {
+  "primary": "S1",
+  "secondary": [
+   "S3"
+  ],
+  "reason": "composition/aggregation written as dependencies",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E048": {
+  "primary": "S1",
+  "secondary": [],
+  "reason": "all four edges reversed",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E049": {
+  "primary": "S2",
+  "secondary": [
+   "S3"
+  ],
+  "reason": "PC -> Robot written as User -> Robot",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E050": {
+  "primary": "C1",
+  "secondary": [
+   "S1"
+  ],
+  "reason": "class redeclared with alias (line 26)",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E051": {
+  "primary": "C2",
+  "secondary": [],
+  "reason": "no @enduml",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E052": {
+  "primary": "S4",
+  "secondary": [
+   "S3"
+  ],
+  "reason": "leading colon dropped (\":AddEventPage\")",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E053": {
+  "primary": "S3",
+  "secondary": [],
+  "reason": "invented messages; image has none",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E054": {
+  "primary": "S4",
+  "secondary": [
+   "S2"
+  ],
+  "reason": "participant names shortened (边界类 dropped)",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E055": {
+  "primary": "S4",
+  "secondary": [],
+  "reason": "JHtmlSliders misread as JHtmISliders",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E056": {
+  "primary": "S2",
+  "secondary": [
+   "S3"
+  ],
+  "reason": "messages on neighbouring lifelines",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E057": {
+  "primary": "C1",
+  "secondary": [],
+  "reason": "class arrow ..> in sequence (line 13)",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E058": {
+  "primary": "C1",
+  "secondary": [],
+  "reason": "invalid arrow -..> (line 9)",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E059": {
+  "primary": "C1",
+  "secondary": [
+   "S5",
+   "S2"
+  ],
+  "reason": "class named like its package (class main)",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E060": {
+  "primary": "C1",
+  "secondary": [],
+  "reason": "removed line \"skinparam sequenceDiagram\" has no value",
+  "opened_stripped": true,
+  "ask_author": false
+ },
+ "E061": {
+  "primary": "C2",
+  "secondary": [],
+  "reason": "no @enduml",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E062": {
+  "primary": "S5",
+  "secondary": [
+   "S3"
+  ],
+  "reason": "package drawn as class",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E063": {
+  "primary": "C2",
+  "secondary": [],
+  "reason": "no @enduml",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E064": {
+  "primary": "C1",
+  "secondary": [
+   "S1"
+  ],
+  "reason": "class arrow ..> in sequence (line 22)",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E065": {
+  "primary": "S3",
+  "secondary": [],
+  "reason": "one participant read as two, invented edge",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E066": {
+  "primary": "S1",
+  "secondary": [
+   "S4",
+   "S5",
+   "S2"
+  ],
+  "reason": "compositions written as inheritance",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E067": {
+  "primary": "C1",
+  "secondary": [
+   "S3"
+  ],
+  "reason": "empty actor name (actor \"\")",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E068": {
+  "primary": "S2",
+  "secondary": [
+   "S3",
+   "note"
+  ],
+  "reason": "IEvent arrows from wrong source",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E069": {
+  "primary": "S3",
+  "secondary": [
+   "C3"
+  ],
+  "reason": "one participant read as two classes",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E070": {
+  "primary": "S1",
+  "secondary": [
+   "S3",
+   "S2",
+   "S5"
+  ],
+  "reason": "drawn relations written as inheritance (MediumDungeon <|-- NormalBokoblin)",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E071": {
+  "primary": "C1",
+  "secondary": [
+   "S3"
+  ],
+  "reason": "invented \"participant -- participant\" link",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E072": {
+  "primary": "C1",
+  "secondary": [],
+  "reason": "colour spec in note declaration (line 11)",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E073": {
+  "primary": "C1",
+  "secondary": [
+   "S3"
+  ],
+  "reason": "class arrow ..> in sequence (line 23)",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E074": {
+  "primary": "C2",
+  "secondary": [],
+  "reason": "no @enduml",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E075": {
+  "primary": "S2",
+  "secondary": [
+   "S3"
+  ],
+  "reason": "POL messages written as self-messages",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E076": {
+  "primary": "C1",
+  "secondary": [
+   "S3"
+  ],
+  "reason": "Acai redeclared after note (line 14)",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E077": {
+  "primary": "S2",
+  "secondary": [
+   "S3",
+   "S6",
+   "S5"
+  ],
+  "reason": "messages sent from wrong lifeline",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E078": {
+  "primary": "C1",
+  "secondary": [
+   "S6",
+   "S5",
+   "S3"
+  ],
+  "reason": "stray \"as\" in participant (line 2)",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E079": {
+  "primary": "S4",
+  "secondary": [
+   "S2",
+   "S3"
+  ],
+  "reason": "space after colon dropped (\":UsersController\")",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E080": {
+  "primary": "S4",
+  "secondary": [
+   "S2"
+  ],
+  "reason": "leading colon dropped (\":AddClassPopupContainer\")",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E081": {
+  "primary": "C1",
+  "secondary": [
+   "S5"
+  ],
+  "reason": "removed line \"left to right direction\" invalid in sequence",
+  "opened_stripped": true,
+  "ask_author": false
+ },
+ "E082": {
+  "primary": "C1",
+  "secondary": [],
+  "reason": "activate right after deactivate (line 17)",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E083": {
+  "primary": "C2",
+  "secondary": [],
+  "reason": "no @enduml",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E084": {
+  "primary": "C2",
+  "secondary": [],
+  "reason": "no @enduml; looping members",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E085": {
+  "primary": "S1",
+  "secondary": [
+   "S2",
+   "S3"
+  ],
+  "reason": "compositions and dependencies written as plain -->",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E086": {
+  "primary": "C1",
+  "secondary": [
+   "S1"
+  ],
+  "reason": "class redeclared with alias (line 133)",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E087": {
+  "primary": "S1",
+  "secondary": [
+   "S3",
+   "S2"
+  ],
+  "reason": "directed links written as plain --",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E088": {
+  "primary": "C1",
+  "secondary": [
+   "S1",
+   "S3",
+   "note"
+  ],
+  "reason": "empty label after colon (line 15)",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E089": {
+  "primary": "S3",
+  "secondary": [
+   "note"
+  ],
+  "reason": "description moved into a note",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E090": {
+  "primary": "C1",
+  "secondary": [],
+  "reason": "ClassDefinition declared twice (line 3)",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E091": {
+  "primary": "S1",
+  "secondary": [],
+  "reason": "association written as inheritance (Module <|-- ELMetadata)",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E092": {
+  "primary": "S3",
+  "secondary": [
+   "S5"
+  ],
+  "reason": "enum literals promoted to nodes",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E093": {
+  "primary": "C1",
+  "secondary": [
+   "S3"
+  ],
+  "reason": "empty label after colon (line 30)",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E094": {
+  "primary": "C3",
+  "secondary": [],
+  "reason": "sequence drawn as class diagram",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E095": {
+  "primary": "C1",
+  "secondary": [
+   "S4"
+  ],
+  "reason": "malformed: stray \"}\" (line 8)",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E096": {
+  "primary": "S1",
+  "secondary": [],
+  "reason": "lollipops written as inheritance (Car --|> ICar)",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E097": {
+  "primary": "C2",
+  "secondary": [],
+  "reason": "no @enduml",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E098": {
+  "primary": "C1",
+  "secondary": [
+   "S1",
+   "S2"
+  ],
+  "reason": "empty label after colon (line 83)",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E099": {
+  "primary": "S3",
+  "secondary": [],
+  "reason": "free note attached to class",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E100": {
+  "primary": "S4",
+  "secondary": [],
+  "reason": "leading colon dropped (\":RoomTransactionService\")",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E101": {
+  "primary": "S1",
+  "secondary": [],
+  "reason": "associations written as inheritance",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E102": {
+  "primary": "C3",
+  "secondary": [
+   "S6"
+  ],
+  "reason": "group written as package with class arrow",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E103": {
+  "primary": "C2",
+  "secondary": [
+   "S3"
+  ],
+  "reason": "no @enduml; looping classes",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E104": {
+  "primary": "C2",
+  "secondary": [],
+  "reason": "no @enduml",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E105": {
+  "primary": "C3",
+  "secondary": [
+   "S6"
+  ],
+  "reason": "sequence drawn as rectangles",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E106": {
+  "primary": "S1",
+  "secondary": [
+   "S2",
+   "S3"
+  ],
+  "reason": "edges become inheritance cycle",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E107": {
+  "primary": "S3",
+  "secondary": [
+   "note",
+   "S2"
+  ],
+  "reason": "package lines moved into notes",
+  "opened_stripped": false,
+  "ask_author": false
+ },
+ "E108": {
+  "primary": "S3",
+  "secondary": [],
+  "reason": "free note attached to MyClass",
+  "opened_stripped": false,
+  "ask_author": false
+ }
+}

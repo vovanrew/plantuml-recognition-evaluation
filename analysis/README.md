@@ -93,13 +93,24 @@ the self-served models second, with one legend row for each group.
 `build_exhibits.py` reads the master table, the CI table, the run-level tables,
 the crowding file and the failure index from `--out-dir`.
 
-The error-analysis sample is drawn once and then coded by two coders. The `report`
-command joins their codes with the key:
+The error-analysis sample is drawn once. The first author codes it by hand on an
+offline page, which `error_coding sheet` builds from the case files, the codebook and
+the guide for the coder (`error_coding_guide.md`). The page saves the coder's file,
+which goes to `out_paper/error_sample/human/H1.json`. The `report` command joins it
+with the key and writes `human/report.md` and `human/final_table.json`:
 
 ```bash
 python -m analysis.build_error_sample draw   --data-root data_paper --registry analysis/model_registry_paper.json --out analysis/out_paper/error_sample
+python -m analysis.error_coding sheet --coder H1
 python -m analysis.build_error_sample report --out analysis/out_paper/error_sample
 ```
+
+`error_coding compare --a <coding> --b <coding> --out <report path without a suffix>`
+reports how far two codings of the sample agree on the primary code. A coding is a
+coder's saved file, a folder of such files, or a list of case records with a
+`primary` field. Both `error_coding` commands take `--sample` (default
+`analysis/out_paper/error_sample`), `sheet` takes `--sheets`, and `compare` takes
+`--label-a` and `--label-b`. The coding pages (`error_sheets/`) are not tracked.
 
 The human-rater check has four commands. Their defaults are `--data-root data_paper`,
 `--registry analysis/model_registry_paper.json` and `--out analysis/out_paper/rater_check`:
@@ -143,7 +154,7 @@ Do not edit these files by hand. Most tables come in three formats of the same d
 | `failure_index.*` | The outcome counts and a stratified index of failure cases. |
 | `plots/` | Figures as `.png` and `.pdf`: `scaling_curve` (the three dense sizes), `frontier_bars_*` (the hosted models), `per_relation_f1_*`, `breakdown_by_tier`, `breakdown_by_type`. |
 | `exhibits.md`, `exhibits.html` | The results tables in one document. The `.html` file opens in Word with editable tables. |
-| `error_sample/` | The 108-case error-analysis sample: cases, the two coders' codes, votes, final codes and report. |
+| `error_sample/` | The 108-case error-analysis sample: cases and key; in `human/` the coder's codes, final codes and report. |
 | `rater_check/` | The human-rater check: the key, the two raters' ratings and the report. |
 
 ## Hand-written documents
@@ -156,6 +167,7 @@ These files sit beside the code and are edited by hand:
 - `error_analysis.md`: the kinds of failure, from the 108-case sample in
   `out_paper/error_sample/`.
 - `error_codebook.md`: the codes used to classify the failure cases.
+- `error_coding_guide.md`: the task explained for a human coder new to the study.
 
 ## Reporting rules (short)
 
